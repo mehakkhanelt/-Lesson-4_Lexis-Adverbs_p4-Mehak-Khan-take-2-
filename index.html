@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Shock - Adverbs of Manner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: #f3f4f6; /* Tailwind gray-100 */
+            color: #1f2937; /* Tailwind gray-800 */
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide-container {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-color: #f3f4f6;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            transform: translateX(50px);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 4rem;
+            box-sizing: border-box;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 0.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            right: 0; 
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide.previous {
+             transform: translateX(-50px);
+        }
+        
+        .slide::after {
+            content: "Created by Mehak Khan";
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2rem;
+            font-size: 0.85rem;
+            color: #9ca3af; /* Subtle gray */
+            font-style: italic;
+            pointer-events: none; /* Ensures it doesn't block clicks */
+        }
+
+        .controls {
+            height: 60px;
+            background-color: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 20;
+        }
+        
+        h1, h2 {
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 700; }
+        h2 { font-size: 1.8rem; font-weight: 600; color: #2563eb; }
+        .subtitle { font-size: 1.2rem; color: #4b5563; margin-bottom: 2rem; }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary { background-color: #2563eb; color: white; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .btn-secondary { background-color: #e5e7eb; color: #374151; }
+        .btn-secondary:hover { background-color: #d1d5db; }
+        .btn-success { background-color: #10b981; color: white; }
+        
+        .reveal-box {
+            cursor: pointer;
+            border: 2px dashed #9ca3af;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            background-color: #f9fafb;
+        }
+        .reveal-box:hover { border-color: #6b7280; background-color: #f3f4f6; }
+        .reveal-box.revealed {
+            border: 2px solid #10b981;
+            background-color: #ecfdf5;
+            color: #065f46;
+            font-weight: bold;
+            cursor: default;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            height: 100%;
+        }
+        
+        .reading-deck {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); /* Larger minimum width for bigger cards */
+            gap: 1.75rem;
+            overflow-y: auto; 
+            padding-right: 1rem;
+            height: calc(100vh - 200px);
+        }
+        
+        .reading-card {
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .reading-card p { font-size: 1.35rem; line-height: 1.6; color: #334155; }
+        
+        .hl-adverb { background-color: #fef08a; padding: 0 0.2rem; border-radius: 0.2rem; font-weight: 600;}
+        .hl-modifier { background-color: #fed7aa; padding: 0 0.2rem; border-radius: 0.2rem; font-weight: 600;}
+        
+        input[type=number].hide-arrows::-webkit-inner-spin-button,
+        input[type=number].hide-arrows::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number].hide-arrows {
+            -moz-appearance: textfield;
+        }
+        
+        .image-placeholder {
+            background-color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6b7280;
+            font-style: italic;
+            border-radius: 0.5rem;
+            width: 100%;
+            height: 400px; /* Adjusted height for better proportions */
+            object-fit: cover;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Added a subtle shadow */
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cline-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to right, #bae6fd, #38bdf8, #0284c7, #0f172a);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+        .cline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .cline-item span:first-child { font-size: 1.5rem; }
+
+        /* Fullscreen utilities */
+        :fullscreen .presentation-container {
+            background-color: #f3f4f6;
+        }
+
+        /* Responsive Size Adjustments */
+        #slide-4 > p, #slide-4 .grid p, #slide-5 .flex-grow, #slide-5 .w-8.font-bold {
+            font-size: 1.3rem; 
+            line-height: 1.7;
+        }
+        #slide-4 .grid { gap: 1.5rem 2rem; }
+        #slide-4 button.w-8 { 
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.25rem;
+        }
+        #slide-4 .initial-dropdown { width: 3.5rem; }
+        #slide-4 .initial-dropdown div { font-size: 1.25rem; padding: 0.5rem 0; }
+        #slide-5 .reveal-box { font-size: 1.25rem; padding: 0.5rem; width: 4rem; }
+        
+        #slide-7 .cline-item span:first-child { font-size: 1.25rem; }
+        #slide-7 .cline-item span:last-child { font-size: 1.75rem; }
+        #slide-7 .text-lg.italic { font-size: 1.5rem; padding: 0.75rem 0; line-height: 1.4; }
+        #slide-7 .text-sm.text-gray-700 { font-size: 1.15rem; line-height: 1.6; }
+        #slide-7 button.text-xs { font-size: 1.1rem; margin-top: 0.5rem; }
+        #slide-7 h3.text-lg { font-size: 1.5rem; margin-bottom: 1.25rem;}
+        
+        #slide-8 p.text-gray-600, #slide-8 .text-sm.italic { font-size: 1.25rem; }
+        #slide-8 #practice-questions { font-size: 1.5rem; max-width: 1000px; margin-top: 2rem;}
+        #slide-8 #practice-questions .gap-3 { gap: 1.5rem; } 
+        #slide-8 input[type="text"] { width: 17rem; font-size: 1.5rem; padding-bottom: 0.25rem; }
+        
+        #slide-9 .space-y-4 { font-size: 1.4rem; max-width: 1000px; margin-top: 2rem; }
+        #slide-9 p.flex-grow { font-size: 1.4rem; }
+        #slide-9 .reveal-box { font-size: 1.4rem; }
+        #slide-9 .text-sm.text-red-500 { font-size: 1.15rem; }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <div class="slide-container" id="slideContainer">
+        
+        <!-- ==================== SLIDE 1 ==================== -->
+        <div class="slide active" id="slide-1">
+            <div class="flex justify-between items-center mb-6">
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Lead-in</span>
+                <!-- Universal Timer Component -->
+                <div class="timer-container" data-minutes="5" data-seconds="0"></div>
+            </div>
+            <h1 class="text-center text-5xl font-bold mb-4 text-blue-900">Culture Shock</h1>
+            <p class="text-center text-xl text-gray-600 mb-8 font-light italic">"Things I didn't know until I got here..."</p>
+            
+            <div class="grid-layout">
+                <div class="flex flex-col justify-center">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded shadow-sm mb-6">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-2"><i class="fas fa-comments mr-2"></i> Discuss with your partner:</h3>
+                        <p class="text-xl text-gray-700 leading-relaxed">
+                            Think of a time when you went to another country or another city/region for the first time.
+                            <br><br>
+                            <strong>Was there anything that surprised you?</strong>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-center">
+                    <div class="image-placeholder">
+                        <img src="NYC Skyline.jpg" alt="NYC Skyline">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 2 ==================== -->
+        <div class="slide" id="slide-2">
+            <div class="flex justify-between items-center mb-6">
+                <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Reading for Gist</span>
+                <div class="timer-container" data-minutes="4" data-seconds="0"></div>
+            </div>
+            
+            <h2>Ex 1b: Quick Reading</h2>
+            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded mb-2 flex justify-between items-center">
+                <p class="text-lg font-medium"><i class="fas fa-book-open mr-2 text-yellow-600"></i> Read the forum posts quickly. <strong>Which topic don't they mention?</strong></p>
+                <div class="flex items-center gap-3">
+                    <!-- Two way hide/reveal button -->
+                    <button id="btn-toggle-task2" class="btn btn-secondary py-1 text-sm shadow-sm" onclick="toggleGistAnswer()">
+                        <i class="fas fa-eye"></i> Reveal Answer
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-right mb-8">
+                <span class="text-sm font-bold text-gray-500 cursor-pointer hover:text-gray-700 transition select-none" onclick="toggleDetails('icq-answer')">
+                    <i class="far fa-question-circle"></i> ICQ: Reading every word or reading quickly?
+                    <span id="icq-answer" class="hidden text-blue-600 ml-2 bg-blue-100 px-2 py-0.5 rounded transition">Quickly! (Skimming)</span>
+                </span>
+            </div>
+
+            <div class="flex justify-center gap-4 mb-8 flex-wrap">
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm">clothes</div>
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm transition-all duration-300 transform" id="ans-exercise">exercise</div>
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm">food</div>
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm">health</div>
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm">money</div>
+                <div class="px-6 py-3 bg-white border-2 border-gray-200 rounded-lg text-xl shadow-sm">transport</div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 3 ==================== -->
+        <div class="slide" id="slide-3">
+             <div class="flex justify-between items-center mb-4">
+                <span class="bg-gray-200 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Text Reference</span>
+                <div class="timer-container" data-minutes="4" data-seconds="0"></div>
+            </div>
+            <h2 class="text-2xl mb-6 text-center text-blue-600">Forum Posts: What was a surprise for you when you came to live in America?</h2>
+            
+            <div class="reading-deck">
+                <!-- Card 1: LENA (Light Blue) -->
+                <div class="reading-card bg-[#f0f9ff] border border-blue-200">
+                    <h3 class="text-2xl font-bold text-[#0369a1] mb-3 uppercase border-b border-blue-200 pb-2">LENA <span class="text-lg font-normal text-[#0369a1] normal-case">FROM UKRAINE</span></h3>
+                    <p>"When I eat out with my husband or friends, we usually share, because food portions are huge and we don't want all that food. But you can take home everything you don't eat, and I like that. In the winter, you often see people in the street or on the subway who are wearing just a T-shirt when it's really cold outside."</p>
+                </div>
+                
+                <!-- Card 2: RAHIM (Light Green) -->
+                <div class="reading-card bg-[#f0fdf4] border border-green-200">
+                    <h3 class="text-2xl font-bold text-[#15803d] mb-3 uppercase border-b border-green-200 pb-2">RAHIM <span class="text-lg font-normal text-[#15803d] normal-case">FROM PAKISTAN</span></h3>
+                    <p>"When people speak to their boss (and to their teachers) they call them by their first name. They do the same to old people too, even when they don't know them well. It doesn't seem polite to me."</p>
+                </div>
+                
+                <!-- Card 3: NATASHA (Light Blue) -->
+                <div class="reading-card bg-[#f0f9ff] border border-blue-200">
+                    <h3 class="text-2xl font-bold text-[#0369a1] mb-3 uppercase border-b border-blue-200 pb-2">NATASHA <span class="text-lg font-normal text-[#0369a1] normal-case">FROM BELARUS</span></h3>
+                    <p>"The American President's salary is about the same as a doctor's. He isn't the richest person in the country. That surprised me! Some hospitals are like smart hotels – but a lot of people can't go there because they don't have medical insurance. Also, doctors don't always explain everything to their patients in my country. Here, they tell you everything."</p>
+                </div>
+                
+                <!-- Card 4: TARA (Light Green) -->
+                <div class="reading-card bg-[#f0fdf4] border border-green-200">
+                    <h3 class="text-2xl font-bold text-[#15803d] mb-3 uppercase border-b border-green-200 pb-2">TARA <span class="text-lg font-normal text-[#15803d] normal-case">FROM INDIA</span></h3>
+                    <p>"I couldn't believe the tipping system, for example, in places like the hairdresser's. You cut my hair and I pay you – a lot! Why do I need to give you a tip as well? Public transport can be dangerous in India. But I was on the subway here in New York, going home late at night, when a group of people got on. They were very loud – I think they were drunk – and we were quite frightened. But at the next stop two police officers got on. The people stopped shouting when they saw the police. I felt really safe."</p>
+                </div>
+                
+                <!-- Card 5: JULIE (Light Blue) -->
+                <div class="reading-card bg-[#f0f9ff] border border-blue-200">
+                    <h3 class="text-2xl font-bold text-[#0369a1] mb-3 uppercase border-b border-blue-200 pb-2">JULIE <span class="text-lg font-normal text-[#0369a1] normal-case">FROM CANADA</span></h3>
+                    <p>"My husband is from Ecuador, and when he first arrived, he was really surprised by his salary. As a chef, he could earn enough money to pay bills, buy food, pay rent, have a good social life, and buy luxuries like our Xbox. In Quito, he worked 15 hours a day, and more at the weekend, and he earned half the money."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 4 ==================== -->
+        <div class="slide" id="slide-4">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Isolating Target Language</span>
+                <div class="timer-container" data-minutes="3" data-seconds="0"></div>
+            </div>
+            <h2>Ex 1c: Match sentences to people</h2>
+            <p class="mb-4 font-medium text-lg text-gray-700">Match sentences 1–9 to the people who said them: <br>
+            Lena <strong>(L)</strong>, Rahim <strong>(R)</strong>, Natasha <strong>(N)</strong>, Tara <strong>(T)</strong>, or Julie <strong>(J)</strong>.</p>
+            
+            <div class="grid grid-cols-2 gap-x-8 gap-y-3 bg-white p-6 rounded-lg shadow-inner border">
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">1.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s1')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s1" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s1', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s1', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s1', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s1', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s1', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">People can earn good salaries without <span class="hl-adverb">working hard</span>.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">6.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s6')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s6" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s6', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s6', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s6', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s6', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s6', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">Some hospitals are <span class="hl-modifier">incredibly</span> luxurious.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">2.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s2')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s2" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s2', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s2', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s2', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s2', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s2', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">Some people don't <span class="hl-adverb">dress warmly</span> in winter.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">7.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s7')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s7" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s7', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s7', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s7', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s7', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s7', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">You can <span class="hl-adverb">travel safely</span> on public transport.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">3.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s3')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s3" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s3', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s3', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s3', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s3', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s3', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">The President isn't paid <span class="hl-modifier">very</span> <span class="hl-adverb">well</span>.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">8.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s8')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s8" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s8', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s8', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s8', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s8', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s8', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">Doctors <span class="hl-adverb">speak</span> <span class="hl-modifier">very</span> <span class="hl-adverb">openly</span> to their patients.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">4.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s4')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s4" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s4', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s4', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s4', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s4', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s4', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">People don't always <span class="hl-adverb">speak politely</span> to older people.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">9.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s9')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s9" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s9', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s9', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s9', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s9', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s9', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">You <span class="hl-adverb">pay people well</span> to do their job, and then you give them more money.</p>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <span class="font-bold text-gray-400 mt-1">5.</span>
+                    <div class="relative flex-shrink-0">
+                        <button onclick="toggleDropdown(event, 'dd-s5')" class="w-8 h-8 flex items-center justify-center border-2 border-dashed border-gray-400 rounded text-gray-400 hover:border-blue-500 hover:text-blue-500 focus:outline-none transition-colors font-bold text-sm bg-white cursor-pointer select-none">?</button>
+                        <div id="dd-s5" class="initial-dropdown hidden absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-xl rounded z-50 flex flex-col w-10 overflow-hidden">
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s5', 'L')">L</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s5', 'R')">R</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s5', 'N')">N</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s5', 'T')">T</div>
+                            <div class="hover:bg-blue-50 cursor-pointer py-1 text-center font-bold text-sm text-gray-700" onclick="selectInitial(event, 'dd-s5', 'J')">J</div>
+                        </div>
+                    </div>
+                    <p class="mt-1">People have <span class="hl-modifier">really</span> big portions when they eat out.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 5 ==================== -->
+        <div class="slide" id="slide-5">
+             <div class="flex justify-between items-center mb-4">
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Feedback</span>
+            </div>
+            <h2>Answer Key (Ex 1c)</h2>
+            <p class="mb-6 text-gray-600 italic">Click the boxes to reveal the answers.</p>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">1.</div>
+                    <div class="flex-grow">... without <span class="hl-adverb">working hard</span>.</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'J')">?</div>
+                </div>
+                 <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">6.</div>
+                    <div class="flex-grow">... <span class="hl-modifier">incredibly</span> luxurious.</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'N')">?</div>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">2.</div>
+                    <div class="flex-grow">... don't <span class="hl-adverb">dress warmly</span> ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'L')">?</div>
+                </div>
+                 <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">7.</div>
+                    <div class="flex-grow">... <span class="hl-adverb">travel safely</span> ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'T')">?</div>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">3.</div>
+                    <div class="flex-grow">... paid <span class="hl-modifier">very</span> <span class="hl-adverb">well</span>.</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'N')">?</div>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">8.</div>
+                    <div class="flex-grow">... <span class="hl-adverb">speak</span> <span class="hl-modifier">very</span> <span class="hl-adverb">openly</span> ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'N')">?</div>
+                </div>
+                 <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">4.</div>
+                    <div class="flex-grow">... don't always <span class="hl-adverb">speak politely</span> ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'R')">?</div>
+                </div>
+                 <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">9.</div>
+                    <div class="flex-grow">... <span class="hl-adverb">pay people well</span> ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'T')">?</div>
+                </div>
+                 <div class="flex items-center gap-4 bg-white p-3 rounded shadow-sm border">
+                    <div class="w-8 font-bold text-gray-400">5.</div>
+                    <div class="flex-grow">... <span class="hl-modifier">really</span> big portions ...</div>
+                    <div class="reveal-box w-16" onclick="reveal(this, 'L')">?</div>
+                </div>
+                <div class="flex items-center justify-center">
+                     <button class="btn btn-secondary w-full" onclick="revealAll()">Reveal All</button>
+                </div>
+            </div>
+            <div class="mt-4 flex gap-4 text-sm justify-center">
+                <div><span class="hl-adverb">Yellow</span> = Adverb of Manner</div>
+                <div><span class="hl-modifier">Orange</span> = Modifier</div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 6 ==================== -->
+        <div class="slide" id="slide-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Guided Discovery</span>
+            </div>
+            <h2>Form & Pronunciation</h2>
+            
+            <div class="grid grid-cols-2 gap-8 h-full mt-4">
+                <!-- Pronunciation List with AI Audio -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-semibold mb-6 border-b pb-2 text-gray-700"><i class="fas fa-volume-up text-blue-500 mr-2"></i> Listen and Repeat</h3>
+                    <div class="space-y-5 text-2xl">
+                        <div class="flex items-center gap-4">
+                            <button onclick="playAudio('working hard')" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center transition shadow-sm"><i class="fas fa-play"></i></button>
+                            <div>work<span class="font-bold text-red-500">ing</span> <span class="font-bold text-gray-800">hard</span></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="playAudio('quite fast')" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center transition shadow-sm"><i class="fas fa-play"></i></button>
+                            <div><span class="hl-modifier text-xl">quite</span> <span class="font-bold text-gray-800">fast</span></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="playAudio('speak politely')" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center transition shadow-sm"><i class="fas fa-play"></i></button>
+                            <div>speak polite<span class="font-bold text-blue-600">ly</span></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="playAudio('very openly')" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center transition shadow-sm"><i class="fas fa-play"></i></button>
+                            <div><span class="hl-modifier text-xl">very</span> open<span class="font-bold text-blue-600">ly</span></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="playAudio('travel safely')" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center transition shadow-sm"><i class="fas fa-play"></i></button>
+                            <div>travel safe<span class="font-bold text-blue-600">ly</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Irregulars Box -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2 text-gray-700">Important Rules</h3>
+                    <div class="bg-red-50 p-6 rounded-lg border border-red-200 shadow-sm mb-6">
+                        <h4 class="font-bold text-red-800 mb-4 text-lg"><i class="fas fa-exclamation-triangle mr-2"></i> Irregular Adverbs (Watch out!)</h4>
+                        <ul class="list-disc pl-5 text-gray-800 space-y-4 text-lg">
+                            <li><span class="font-bold text-red-600">well</span> <span class="text-sm text-gray-500 ml-2">(not "goodly")</span></li>
+                            <li><span class="font-bold text-red-600">hard</span> <span class="text-sm text-gray-500 ml-2">(not "hardly" - this means something else!)</span></li>
+                            <li><span class="font-bold text-red-600">fast</span> <span class="text-sm text-gray-500 ml-2">(not "fastly")</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3 text-sm bg-gray-50 p-4 rounded-lg border">
+                        <h4 class="font-semibold text-gray-600 border-b pb-1">Key:</h4>
+                        <div class="flex items-center gap-2"><span class="font-bold text-blue-600 text-lg">-ly</span> ending</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-red-500 text-lg">-ing</span> ending</div>
+                        <div class="flex items-center gap-2"><span class="hl-modifier px-2 py-0.5 rounded text-gray-800 font-bold text-base">Modifier</span> changes the strength</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 7 ==================== -->
+        <div class="slide" id="slide-7">
+             <div class="flex justify-between items-center mb-4">
+                <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Guided Discovery</span>
+            </div>
+            <h2>Meaning & Modifiers</h2>
+            
+            <!-- Cline -->
+            <div class="cline-container shadow-md mb-6 py-3 px-6 mt-0">
+                <div class="cline-item"><span class="text-sm">+</span><span class="text-lg">quite</span></div>
+                <div class="text-xl text-blue-200"><i class="fas fa-chevron-right"></i></div>
+                <div class="cline-item"><span class="text-sm">++</span><span class="text-lg">very</span></div>
+                <div class="text-xl text-blue-300"><i class="fas fa-chevron-right"></i></div>
+                <div class="cline-item"><span class="text-sm">+++</span><span class="text-lg">really</span></div>
+                <div class="text-xl text-blue-400"><i class="fas fa-chevron-right"></i></div>
+                <div class="cline-item"><span class="text-sm">++++</span><span class="text-lg">incredibly</span></div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-600 mb-3">Concept Checking Questions (CCQs)</h3>
+            
+            <div class="grid grid-cols-3 gap-4">
+                <!-- Card 1 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <p class="font-medium text-lg italic mb-3 text-center bg-gray-50 py-2 rounded">"work<span class="font-bold text-red-500">ing</span> <span class="font-bold text-gray-800">hard</span>"</p>
+                    <div class="text-sm text-gray-700 mb-3 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Is the work easy?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-a1')">Show Answer</button>
+                        <span id="ccq-a1" class="hidden text-red-600 font-bold ml-2">No!</span>
+                    </div>
+                     <div class="text-sm text-gray-700 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> A lot of effort?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-a2')">Show Answer</button>
+                        <span id="ccq-a2" class="hidden text-green-600 font-bold ml-2">Yes.</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <p class="font-medium text-lg italic mb-3 text-center bg-gray-50 py-2 rounded">"<span class="hl-modifier text-base">quite</span> <span class="font-bold text-gray-800">fast</span>"</p>
+                    <div class="text-sm text-gray-700 mb-3 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Is it extremely fast?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-b1')">Show Answer</button>
+                        <span id="ccq-b1" class="hidden text-red-600 font-bold ml-2">No, a little bit.</span>
+                    </div>
+                     <div class="text-sm text-gray-700 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Is it slow?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-b2')">Show Answer</button>
+                        <span id="ccq-b2" class="hidden text-red-600 font-bold ml-2">No.</span>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <p class="font-medium text-lg italic mb-3 text-center bg-gray-50 py-2 rounded">"speak polite<span class="font-bold text-blue-600">ly</span>"</p>
+                    <div class="text-sm text-gray-700 mb-3 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Are they rude?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-c1')">Show Answer</button>
+                        <span id="ccq-c1" class="hidden text-red-600 font-bold ml-2">No.</span>
+                    </div>
+                     <div class="text-sm text-gray-700 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Using nice words (please/thanks)?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-c2')">Show Answer</button>
+                        <span id="ccq-c2" class="hidden text-green-600 font-bold ml-2">Yes!</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <p class="font-medium text-lg italic mb-3 text-center bg-gray-50 py-2 rounded">"<span class="hl-modifier text-base">very</span> open<span class="font-bold text-blue-600">ly</span>"</p>
+                    <div class="text-sm text-gray-700 mb-3 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Do they keep secrets?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-d1')">Show Answer</button>
+                        <span id="ccq-d1" class="hidden text-red-600 font-bold ml-2">No.</span>
+                    </div>
+                     <div class="text-sm text-gray-700 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Say exactly what they think?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-d2')">Show Answer</button>
+                        <span id="ccq-d2" class="hidden text-green-600 font-bold ml-2">Yes.</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex flex-col justify-between">
+                    <p class="font-medium text-lg italic mb-3 text-center bg-gray-50 py-2 rounded">"travel safe<span class="font-bold text-blue-600">ly</span>"</p>
+                    <div class="text-sm text-gray-700 mb-3 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Is there a lot of danger?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-e1')">Show Answer</button>
+                        <span id="ccq-e1" class="hidden text-red-600 font-bold ml-2">No.</span>
+                    </div>
+                     <div class="text-sm text-gray-700 border-l-2 border-blue-200 pl-2">
+                        <strong>Q:</strong> Are you protected?<br>
+                        <button class="text-xs text-blue-600 underline mt-1 focus:outline-none" onclick="toggleDetails('ccq-e2')">Show Answer</button>
+                        <span id="ccq-e2" class="hidden text-green-600 font-bold ml-2">Yes.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 8 ==================== -->
+        <div class="slide" id="slide-8">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Controlled Practice</span>
+                <div class="timer-container" data-minutes="2" data-seconds="0"></div>
+            </div>
+            <h2>Let's Practice</h2>
+            <p class="mb-6 text-gray-600">Complete the sentences. Change the adjective in brackets to an adverb, and add the modifier.</p>
+            
+            <div class="space-y-6 max-w-3xl mx-auto text-lg" id="practice-questions">
+                <div class="flex items-center gap-3">
+                    <span class="font-bold text-gray-400">1.</span>
+                    <p>He speaks Spanish <input type="text" class="border-b-2 border-gray-400 bg-transparent outline-none focus:border-blue-500 text-center w-40 text-blue-700 font-medium px-1 transition-colors" placeholder="type here...">. <span class="text-gray-500">(fluent / very)</span></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-bold text-gray-400">2.</span>
+                    <p>Please drive <input type="text" class="border-b-2 border-gray-400 bg-transparent outline-none focus:border-blue-500 text-center w-40 text-blue-700 font-medium px-1 transition-colors" placeholder="type here...">. It's raining. <span class="text-gray-500">(careful / really)</span></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-bold text-gray-400">3.</span>
+                    <p>She did <input type="text" class="border-b-2 border-gray-400 bg-transparent outline-none focus:border-blue-500 text-center w-40 text-blue-700 font-medium px-1 transition-colors" placeholder="type here..."> in her exams. <span class="text-gray-500">(good / incredibly)</span></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="font-bold text-gray-400">4.</span>
+                    <p>The shop assistant spoke to us <input type="text" class="border-b-2 border-gray-400 bg-transparent outline-none focus:border-blue-500 text-center w-40 text-blue-700 font-medium px-1 transition-colors" placeholder="type here...">. <span class="text-gray-500">(polite / quite)</span></p>
+                </div>
+                 <div class="flex items-center gap-3">
+                    <span class="font-bold text-gray-400">5.</span>
+                    <p>They are working <input type="text" class="border-b-2 border-gray-400 bg-transparent outline-none focus:border-blue-500 text-center w-40 text-blue-700 font-medium px-1 transition-colors" placeholder="type here..."> to finish the project. <span class="text-gray-500">(hard / very)</span></p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 relative">
+                <p class="text-sm text-gray-400 italic mb-4">Work individually for 2 minutes, then check with a partner.</p>
+                <div class="flex justify-center gap-4">
+                    <button class="btn btn-success" onclick="saveAnswers()" id="saveBtn"><i class="fas fa-save"></i> Save Answers</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Go to Answers <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 9 ==================== -->
+        <div class="slide" id="slide-9">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Practice Feedback</span>
+            </div>
+            <h2>Practice Answers</h2>
+            
+            <div class="space-y-4 max-w-3xl mx-auto text-lg">
+                <div class="flex items-center gap-3 p-3 bg-white rounded shadow-sm border">
+                    <span class="font-bold text-gray-400">1.</span>
+                    <p class="flex-grow">He speaks Spanish <span class="reveal-box inline-block px-4 py-1 ml-2" onclick="revealText(this, 'very fluently')">?</span>.</p>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white rounded shadow-sm border">
+                    <span class="font-bold text-gray-400">2.</span>
+                    <p class="flex-grow">Please drive <span class="reveal-box inline-block px-4 py-1 ml-2" onclick="revealText(this, 'really carefully')">?</span>. It's raining.</p>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white rounded shadow-sm border">
+                    <span class="font-bold text-gray-400">3.</span>
+                    <p class="flex-grow">She did <span class="reveal-box inline-block px-4 py-1 ml-2" onclick="revealText(this, 'incredibly well')">?</span> in her exams. <span class="text-sm text-red-500 ml-2 italic">(good &rarr; well)</span></p>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-white rounded shadow-sm border">
+                    <span class="font-bold text-gray-400">4.</span>
+                    <p class="flex-grow">The shop assistant spoke to us <span class="reveal-box inline-block px-4 py-1 ml-2" onclick="revealText(this, 'quite politely')">?</span>.</p>
+                </div>
+                 <div class="flex items-center gap-3 p-3 bg-white rounded shadow-sm border">
+                    <span class="font-bold text-gray-400">5.</span>
+                    <p class="flex-grow">They are working <span class="reveal-box inline-block px-4 py-1 ml-2" onclick="revealText(this, 'very hard')">?</span> to finish. <span class="text-sm text-red-500 ml-2 italic">(hard &rarr; hard)</span></p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                 <button class="btn btn-secondary" onclick="revealAllText()">Reveal All Answers</button>
+            </div>
+        </div>
+
+        <!-- ==================== SLIDE 10 ==================== -->
+        <div class="slide" id="slide-10">
+            <div class="flex justify-between items-center mb-4">
+                <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">Freer Practice</span>
+                <div class="timer-container" data-minutes="5" data-seconds="0"></div>
+            </div>
+            
+            <div class="flex items-center mb-6">
+                <h2 class="mb-0">Ex 1d: Speaking</h2>
+                <button onclick="openSentencesModal()" class="bg-[#bbf7d0] hover:bg-[#86efac] text-green-900 text-lg font-bold py-2 px-5 rounded-lg shadow-sm transition-colors border border-green-300 ml-6 focus:outline-none flex items-center">
+                    <i class="fas fa-list-ol mr-2"></i> Show Sentences
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-6 h-full mt-2">
+                <!-- Main Task Area -->
+                <div class="col-span-2">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded shadow-sm mb-6">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4"><i class="fas fa-users mr-2"></i> Group Discussion</h3>
+                        <p class="text-2xl text-gray-700 leading-relaxed">
+                            Look again at sentences 1–9 from the reading.<br><br>
+                            <strong>Are they true in your country/city?</strong><br>
+                            <strong>Why or why not?</strong>
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded border text-gray-600 italic">
+                        <strong>Example:</strong><br>
+                        "In my city, people don't usually eat really big portions in restaurants, but they do travel quite safely on the metro."
+                    </div>
+                </div>
+                
+                <!-- Word Bank Scaffold -->
+                <div class="col-span-1">
+                    <div class="bg-gray-800 text-white p-5 rounded-lg h-full shadow-lg">
+                        <h3 class="text-lg font-bold mb-4 border-b border-gray-600 pb-2"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Use these words:</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm text-gray-400 uppercase tracking-wider mb-2">Modifiers</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-500/30">quite</span>
+                                <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-500/30">very</span>
+                                <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-500/30">really</span>
+                                <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-500/30">incredibly</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm text-gray-400 uppercase tracking-wider mb-2">Adverbs</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">politely</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">safely</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">warmly</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">hard</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">well</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">fast</span>
+                                <span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm border border-yellow-500/30">openly</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sentences Modal Popup (Hidden by default) -->
+            <div id="sentencesModal" class="hidden fixed inset-0 bg-black bg-opacity-60 z-[100] justify-center items-center backdrop-blur-sm transition-opacity" onclick="closeSentencesModal()">
+                <div class="bg-white rounded-xl shadow-2xl p-8 max-w-3xl w-full mx-4 cursor-auto transform transition-transform" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-list-ol text-green-600 mr-3"></i>Target Sentences</h3>
+                        <button onclick="closeSentencesModal()" class="text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+                            <i class="fas fa-times fa-2x"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4 text-xl text-gray-700 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <p><span class="font-bold text-gray-500 mr-2">1.</span> People can earn good salaries without working hard.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">2.</span> Some people don't dress warmly in winter.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">3.</span> The President isn't paid very well.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">4.</span> People don't always speak politely to older people.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">5.</span> People have really big portions when they eat out.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">6.</span> Some hospitals are incredibly luxurious.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">7.</span> You can travel safely on public transport.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">8.</span> Doctors speak very openly to their patients.</p>
+                        <p><span class="font-bold text-gray-500 mr-2">9.</span> You pay people well to do their job, and then you give them more money.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <div class="flex items-center gap-4">
+            <button class="btn btn-secondary" onclick="prevSlide()" id="prevBtn" disabled>
+                <i class="fas fa-chevron-left"></i> Prev
+            </button>
+            <span id="slideIndicator" class="text-sm font-semibold text-gray-500 w-24 text-center">Slide 1 / 10</span>
+            <button class="btn btn-secondary" onclick="nextSlide()" id="nextBtn">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+                <label for="slideSelect" class="text-sm text-gray-500">Jump to:</label>
+                <select id="slideSelect" class="border border-gray-300 rounded p-1 text-sm outline-none" onchange="goToSlide(parseInt(this.value))">
+                    <option value="1">1. Lead-in</option>
+                    <option value="2">2. Gist Task</option>
+                    <option value="3">3. Reading Text</option>
+                    <option value="4">4. Target Language</option>
+                    <option value="5">5. TL Answers</option>
+                    <option value="6">6. Form & Pron</option>
+                    <option value="7">7. Meaning & Modifiers</option>
+                    <option value="8">8. Controlled Practice</option>
+                    <option value="9">9. Practice Answers</option>
+                    <option value="10">10. Freer Practice</option>
+                </select>
+            </div>
+            <!-- Fullscreen Button -->
+            <button class="btn btn-secondary px-3 py-1" onclick="toggleFullScreen()" id="fullscreenBtn" title="Toggle Fullscreen">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 10;
+    const activeTimers = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        updateUI();
+        initTimers();
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            // Check if user is typing in a timer input field
+            if (e.target.tagName.toLowerCase() === 'input') return;
+
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Fullscreen change listener to update icon
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.querySelector('#fullscreenBtn i');
+            if (document.fullscreenElement) {
+                icon.classList.replace('fa-expand', 'fa-compress');
+            } else {
+                icon.classList.replace('fa-compress', 'fa-expand');
+            }
+        });
+    });
+
+    function nextSlide() {
+        if (currentSlide < totalSlides) {
+            goToSlide(currentSlide + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 1) {
+            goToSlide(currentSlide - 1);
+        }
+    }
+
+    function goToSlide(n) {
+        const currentEl = document.getElementById(`slide-${currentSlide}`);
+        currentEl.classList.remove('active');
+        
+        if (n < currentSlide) {
+             currentEl.classList.add('previous');
+        } else {
+             currentEl.classList.remove('previous');
+        }
+        
+        currentSlide = n;
+        const newEl = document.getElementById(`slide-${currentSlide}`);
+        
+        if (n > currentSlide) { 
+            newEl.classList.remove('previous');
+        } else { 
+            newEl.classList.add('previous');
+        }
+        
+        void newEl.offsetWidth; 
+        
+        newEl.classList.add('active');
+        newEl.classList.remove('previous');
+        
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('slideIndicator').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+        document.getElementById('slideSelect').value = currentSlide;
+        
+        document.getElementById('prevBtn').disabled = (currentSlide === 1);
+        document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+        
+        if(currentSlide === 1) document.getElementById('prevBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        else document.getElementById('prevBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+
+        if(currentSlide === totalSlides) document.getElementById('nextBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        else document.getElementById('nextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+
+    function initTimers() {
+        document.querySelectorAll('.timer-container').forEach((container) => {
+            const defaultMins = container.getAttribute('data-minutes') || "0";
+            const defaultSecs = container.getAttribute('data-seconds') || "0";
+
+            container.innerHTML = `
+                <div class="flex items-center gap-2 bg-slate-800 text-white px-3 py-1.5 rounded-lg shadow-sm border border-slate-700">
+                    <i class="far fa-clock text-slate-400"></i>
+                    <div class="flex items-center gap-1 font-mono text-lg leading-none timer-display">
+                        <input type="number" class="timer-min-input bg-transparent border-b border-slate-500 w-8 text-center outline-none focus:border-blue-400 p-0 m-0 hide-arrows text-white" value="${defaultMins.padStart(2, '0')}" min="0" max="99">
+                        <span>:</span>
+                        <input type="number" class="timer-sec-input bg-transparent border-b border-slate-500 w-8 text-center outline-none focus:border-blue-400 p-0 m-0 hide-arrows text-white" value="${defaultSecs.padStart(2, '0')}" min="0" max="59">
+                    </div>
+                    <div class="flex items-center gap-2 ml-2 border-l border-slate-600 pl-3">
+                        <button class="timer-play-btn text-slate-300 hover:text-green-400 transition-colors" title="Play/Pause"><i class="fas fa-play text-sm"></i></button>
+                        <button class="timer-reset-btn text-slate-300 hover:text-red-400 transition-colors" title="Reset"><i class="fas fa-undo text-sm"></i></button>
+                    </div>
+                </div>
+            `;
+
+            const minInput = container.querySelector('.timer-min-input');
+            const secInput = container.querySelector('.timer-sec-input');
+            const playBtn = container.querySelector('.timer-play-btn');
+            const resetBtn = container.querySelector('.timer-reset-btn');
+            const playIcon = playBtn.querySelector('i');
+            const displayGroup = container.querySelector('.timer-display');
+
+            let interval = null;
+            let isRunning = false;
+
+            function updateInputs(totalSecs) {
+                const m = Math.floor(totalSecs / 60);
+                const s = totalSecs % 60;
+                minInput.value = m.toString().padStart(2, '0');
+                secInput.value = s.toString().padStart(2, '0');
+                if(totalSecs <= 0 && isRunning) {
+                    pauseTimer();
+                    displayGroup.classList.add('text-red-400', 'animate-pulse');
+                } else {
+                    displayGroup.classList.remove('text-red-400', 'animate-pulse');
+                }
+            }
+
+            function getSeconds() {
+                const m = parseInt(minInput.value) || 0;
+                const s = parseInt(secInput.value) || 0;
+                return m * 60 + s;
+            }
+
+            function playTimer() {
+                if (isRunning) return;
+                let currentSecs = getSeconds();
+                if (currentSecs <= 0) return;
+
+                isRunning = true;
+                playIcon.classList.replace('fa-play', 'fa-pause');
+                
+                interval = setInterval(() => {
+                    let s = getSeconds();
+                    if (s > 0) {
+                        s--;
+                        updateInputs(s);
+                    }
+                }, 1000);
+            }
+
+            function pauseTimer() {
+                isRunning = false;
+                clearInterval(interval);
+                playIcon.classList.replace('fa-pause', 'fa-play');
+            }
+
+            playBtn.addEventListener('click', () => {
+                if (isRunning) pauseTimer();
+                else playTimer();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                pauseTimer();
+                minInput.value = defaultMins.padStart(2, '0');
+                secInput.value = defaultSecs.padStart(2, '0');
+                displayGroup.classList.remove('text-red-400', 'animate-pulse');
+            });
+
+            [minInput, secInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    if (isRunning) pauseTimer();
+                    displayGroup.classList.remove('text-red-400', 'animate-pulse');
+                    if (input.classList.contains('timer-sec-input') && parseInt(input.value) > 59) {
+                        input.value = '59';
+                    }
+                });
+            });
+        });
+    }
+
+    // Fullscreen Toggle
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.log(`Error attempting to enable fullscreen: ${err.message}`);
+            });
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+
+    // Interactivity: Toggle Gist Answer (Slide 2)
+    function toggleGistAnswer() {
+        const exerciseCard = document.getElementById('ans-exercise');
+        const btnToggle = document.getElementById('btn-toggle-task2');
+        
+        if (exerciseCard.classList.contains('bg-green-100')) {
+            // Hide
+            exerciseCard.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold', 'scale-110');
+            exerciseCard.classList.add('border-gray-200');
+            btnToggle.innerHTML = '<i class="fas fa-eye"></i> Reveal Answer';
+        } else {
+            // Reveal
+            exerciseCard.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'font-bold', 'scale-110');
+            exerciseCard.classList.remove('border-gray-200');
+            btnToggle.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Answer';
+        }
+    }
+
+    // Interactivity: Reveal single character answer (Slide 5)
+    function reveal(el, answer) {
+        if (!el.classList.contains('revealed')) {
+            el.innerText = answer;
+            el.classList.add('revealed');
+        }
+    }
+
+    // Interactivity: Reveal all characters (Slide 5)
+    function revealAll() {
+        const answers = ['J', 'N', 'L', 'T', 'N', 'N', 'R', 'T', 'L'];
+        const allBoxes = document.querySelectorAll('#slide-5 .reveal-box');
+        
+        allBoxes.forEach((box, index) => {
+             if (!box.classList.contains('revealed')) {
+                 box.innerText = answers[index];
+                 box.classList.add('revealed');
+             }
+        });
+    }
+
+    // Interactivity: Reveal full text answer (Slide 9)
+    function revealText(el, answer) {
+        if (!el.classList.contains('revealed')) {
+            const parts = answer.split(' ');
+            const adverb = parts.pop();
+            const modifier = parts.length > 0 ? parts[0] : '';
+            
+            let htmlStr = `<span class="hl-adverb">${adverb}</span>`;
+            if (modifier) {
+                 htmlStr = `<span class="hl-modifier">${modifier}</span> ` + htmlStr;
+            }
+            
+            el.innerHTML = htmlStr;
+            el.classList.add('revealed', 'bg-green-100', 'border-green-500', 'text-green-800');
+            el.classList.remove('px-4'); 
+        }
+    }
+
+    // Interactivity: Reveal all text answers (Slide 9)
+    function revealAllText() {
+        const answers = ['very fluently', 'really carefully', 'incredibly well', 'quite politely', 'very hard'];
+        const allBoxes = document.querySelectorAll('#slide-9 .reveal-box');
+        
+        allBoxes.forEach((box, index) => {
+            revealText(box, answers[index]);
+        });
+    }
+
+    // Interactivity: Toggle generic details (Slides 2, 6, 7)
+    function toggleDetails(id) {
+        const el = document.getElementById(id);
+        if (el.classList.contains('hidden')) {
+            el.classList.remove('hidden');
+        } else {
+            el.classList.add('hidden');
+        }
+    }
+
+    // Interactivity: Dropdown for matching initials (Slide 4)
+    function toggleDropdown(event, id) {
+        event.stopPropagation();
+        // Hide all other dropdowns
+        document.querySelectorAll('.initial-dropdown').forEach(dd => {
+            if (dd.id !== id) dd.classList.add('hidden');
+        });
+        
+        const dropdown = document.getElementById(id);
+        dropdown.classList.toggle('hidden');
+    }
+
+    function selectInitial(event, dropdownId, initial) {
+        event.stopPropagation();
+        const dropdown = document.getElementById(dropdownId);
+        const button = dropdown.previousElementSibling;
+        
+        button.innerText = initial;
+        button.classList.remove('border-dashed', 'border-gray-400', 'text-gray-400');
+        button.classList.add('border-solid', 'border-blue-600', 'bg-blue-50', 'text-blue-800');
+        
+        dropdown.classList.add('hidden');
+    }
+
+    // Interactivity: AI Audio Pronunciation (Slide 6)
+    function playAudio(text) {
+        if ('speechSynthesis' in window) {
+            // Cancel any ongoing speech so it doesn't overlap
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US'; // Standard English
+            utterance.rate = 0.85; // Slightly slower for clarity
+            utterance.pitch = 1;
+            
+            window.speechSynthesis.speak(utterance);
+        } else {
+            // Fallback if not supported in the user's browser
+            alert("Sorry, your browser doesn't support the text-to-speech feature.");
+        }
+    }
+
+    // Interactivity: Save answers on slide 8
+    function saveAnswers() {
+        const btn = document.getElementById('saveBtn');
+        const inputs = document.querySelectorAll('#practice-questions input');
+        
+        // Add a visual cue to the inputs to show they are saved/locked in
+        inputs.forEach(input => {
+            input.classList.add('bg-green-50', 'border-green-500');
+            input.classList.remove('border-gray-400');
+        });
+        
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+        }, 2000);
+    }
+
+    // Interactivity: Modal logic for Slide 10
+    function openSentencesModal() {
+        const modal = document.getElementById('sentencesModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeSentencesModal() {
+        const modal = document.getElementById('sentencesModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Close dropdowns when clicking anywhere else on the document
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.initial-dropdown').forEach(dd => {
+            dd.classList.add('hidden');
+        });
+    });
+</script>
+
+</body>
+</html>
